@@ -1,0 +1,14 @@
+---
+description: go-errgroup 库修改约定（panic 回收/worker 池语义是契约）
+globs:
+  - "go-errgroup/**/*"
+---
+
+# go-errgroup
+
+事实源 [CLAUDE.md](../../CLAUDE.md)；通用规范 [docs/GO_LIBS.md](../../../docs/GO_LIBS.md)。
+
+- 包名 `errgroup`；对齐 x/sync 的 Go/Wait/WithContext/SetLimit + panic recover 转 error。
+- panic 回收与首错取消语义 = 契约，变更 → CHANGELOG + major。
+- 纯标准库 + x/sync；最小差异原则；测试必跑 `-race`。
+- 提醒打 tag；不碰应用侧 go.mod。
